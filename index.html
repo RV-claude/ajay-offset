@@ -258,7 +258,7 @@ footer{background:#000;padding:48px 0 28px;color:#aaa}footer .wrap{display:grid;
       <div class="full"><label for="q-desc">Project description</label><textarea id="q-desc" name="description" rows="4"></textarea></div>
       <div class="full"><p class="err" id="qErr" role="alert"></p><button class="btn" type="submit">Prepare my enquiry</button></div>
     </form>
-    <div class="done" id="qDone" hidden tabindex="-1"><h3>Your enquiry is ready</h3><p>Tap below to send it to Ajay Offset on WhatsApp (+91 99139 79966). <span id="qFileNote"></span></p>
+    <div class="done" id="qDone" hidden tabindex="-1"><h3>Your enquiry is ready</h3><p>Tap below to send it to Ajay Offset on WhatsApp (+91 99139 79966). <span id="qFileNote"></span></p><p class="mute" style="font-size:15px">If WhatsApp doesn't open, tap Copy details and message us on +91 99139 79966.</p>
       <div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn wa" id="qWa" href="#">Send on WhatsApp</a><button class="btn o" type="button" id="qCopy">Copy details</button><button class="btn o" type="button" id="qNew">New enquiry</button></div></div>
   </div>
 </section>
@@ -341,10 +341,10 @@ $('#pplGrid').innerHTML=SITE.leaders.map((l,i)=>`<div class="plate rv" style="--
 $('#whyGrid').innerHTML=SITE.why.map(([b,t,d],i)=>`<div class="plate rv" style="--d:${(i%4)*.08}s"><b class="big2">${b}</b><h3>${t}</h3><p>${d}</p></div>`).join('');
 $('#indList').textContent=SITE.industries.join(' · ');
 const maps=a=>'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(a);
-$('#contactLoc').innerHTML=SITE.locations.map((l,i)=>`<div class="loc"><h3>Location ${i+1} – ${l.name}</h3><div>${esc(l.addr)}</div><a class="btn o" href="${maps(l.addr)}" target="_blank" rel="noopener">Directions</a></div>`).join('');
+$('#contactLoc').innerHTML=SITE.locations.map((l,i)=>`<div class="loc"><h3>Location ${i+1} – ${l.name}</h3><div>${esc(l.addr)}</div><a class="btn o" href="${maps(l.addr)}">Directions</a></div>`).join('');
 $('#q-cat').innerHTML='<option value="">Choose a category</option>'+[...SITE.services.map(s=>s[0]),...Object.values(MODELS).map(m=>m.name),'Other'].map(n=>`<option>${esc(n)}</option>`).join('');
 $('#yr').textContent=new Date().getFullYear();
-['#heroWa','#cWa','#fabWa'].forEach(s=>{$(s).href=wa('Hello Ajay Offset, I would like to enquire about printing / packaging.');$(s).target='_blank';$(s).rel='noopener'});
+['#heroWa','#cWa','#fabWa'].forEach(s=>{$(s).href=wa('Hello Ajay Offset, I would like to enquire about printing / packaging.')});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-enq]');if(!b)return;const sel=$('#q-cat'),v=b.dataset.enq;sel.value=[...sel.options].some(o=>o.value===v)?v:'Other';if(sel.value==='Other'&&!$('#q-desc').value)$('#q-desc').value='Regarding: '+v});
 
 /* ---------- forms ---------- */
@@ -354,14 +354,14 @@ $('#qForm').onsubmit=e=>{e.preventDefault();const f=e.target,v=n=>f.elements[n].
   const err=!v('name')?'Please enter your name.':v('phone').replace(/\D/g,'').length<10?'Please enter a valid phone number.':!v('category')?'Please choose a product category.':(v('email')&&!f.elements.email.checkValidity())?'Please check the email address.':'';
   $('#qErr').textContent=err;if(err)return;const file=f.elements.file.files[0];
   qText='*New quotation enquiry – Ajay Offset website*\n'+F.filter(([n])=>v(n)).map(([n,l])=>`${l}: ${v(n)}`).join('\n')+(file?`\nReference design: ${file.name} (attaching in chat)`:'');
-  $('#qWa').href=wa(qText);$('#qWa').target='_blank';$('#qWa').rel='noopener';
+  $('#qWa').href=wa(qText);
   $('#qFileNote').textContent=file?`WhatsApp links cannot carry files, so please attach "${file.name}" in the chat after it opens.`:'';
   f.hidden=true;$('#qDone').hidden=false;$('#qDone').focus()};
 $('#qCopy').onclick=async()=>{try{await navigator.clipboard.writeText(qText.replace(/\*/g,''));$('#qCopy').textContent='Copied'}catch(x){$('#qCopy').textContent='Copy not available'}};
 $('#qNew').onclick=()=>{$('#qForm').reset();$('#qForm').hidden=false;$('#qDone').hidden=true;$('#qCopy').textContent='Copy details'};
 $('#cForm').onsubmit=e=>{e.preventDefault();const n=$('#c-name').value.trim(),p=$('#c-phone').value.trim(),m=$('#c-msg').value.trim();
   const err=!n?'Please enter your name.':p.replace(/\D/g,'').length<10?'Please enter a valid phone number.':!m?'Please write a message.':'';$('#cErr').textContent=err;if(err)return;
-  const s=$('#cSend');s.href=wa(`*Website message – ${$('#c-type').value}*\nName: ${n}\nPhone: ${p}\n${m}`);s.target='_blank';s.rel='noopener';s.hidden=false;s.focus()};
+  const s=$('#cSend');s.href=wa(`*Website message – ${$('#c-type').value}*\nName: ${n}\nPhone: ${p}\n${m}`);s.hidden=false;s.focus()};
 
 /* ---------- scroll choreography ---------- */
 const vid=$('#vid'),intro=$('#intro'),caps=$$('.cap'),vh=()=>innerHeight;

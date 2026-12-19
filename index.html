@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ajay Offset – Printing & Packaging Since 1972</title>
+<meta name="claude:search" content="A single long scrolling website for a printing and packaging company. It opens with a scroll-controlled video walk through a printing factory floor, then moves through home, about, services, packaging with an interactive 3D box viewer, infrastructure, team, why choose us, a quotation form that sends over WhatsApp, and contact. Industrial look: dark steel, safety yellow and hazard stripes.">
+<meta name="description" content="Ajay Offset, established in 1972 – complete printing and packaging solutions in Ahmedabad and Changodar, Gujarat. Request a quote on WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--k:#111316;--k2:#1a1d21;--steel:#2b3037;--line:#3a4048;--y:#ffc400;--c:#009fe3;--m:#e4007c;--paper:#ecebe7;--ink:#15171a;--mute:#8d949d;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--k);color:#e9eaec;font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Barlow Condensed',Impact,sans-serif;text-transform:uppercase;font-weight:800;line-height:.98;letter-spacing:.01em;margin:0 0 .4em}
+h1{font-size:clamp(46px,8vw,104px)}h2{font-size:clamp(38px,5.6vw,72px)}h3{font-size:26px;line-height:1.05}
+p{margin:0 0 1em;max-width:62ch}a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 22px}
+.mono{font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border:2px solid var(--y);background:var(--y);color:#111;font:700 17px 'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;cursor:pointer;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))}
+.btn.o{background:none;color:inherit;border-color:currentColor}.btn.wa{background:#1fa855;border-color:#1fa855;color:#fff}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,canvas:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.haz{height:14px;background:repeating-linear-gradient(-45deg,var(--y) 0 14px,#111 14px 28px)}
+section.s{position:relative;padding:110px 0}
+.dark{background:var(--k);background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:48px 48px}
+.mid{background:var(--k2)}
+.light{background:var(--paper);color:var(--ink)}.light .mute{color:#555b63}
+.mute{color:var(--mute)}
+.tag{display:inline-flex;align-items:center;gap:10px;color:var(--y);margin-bottom:18px}.light .tag{color:#111}
+.tag::before{content:"";width:34px;height:10px;background:repeating-linear-gradient(-45deg,var(--y) 0 5px,#111 5px 10px)}
+.ph{display:inline-block;font:12px var(--mono);padding:2px 8px;border:1px dashed var(--mute);color:var(--mute)}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .7s var(--d,0s),transform .7s var(--d,0s)}.rv.in{opacity:1;transform:none}
+.grid{display:grid;gap:2px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+.plate{background:var(--k2);border:1px solid var(--line);padding:24px;position:relative}.light .plate{background:#fff;border-color:#d4d3ce}
+.plate .n{font:700 13px var(--mono);color:var(--y);letter-spacing:.1em;display:block;margin-bottom:26px}.light .plate .n{color:#b58b00}
+.plate p{color:var(--mute);margin:0 0 10px;font-size:16px}.light .plate p{color:#555b63}
+.plate ul{margin:8px 0 0;padding-left:1.1em;font-size:15px;color:#b9bec5}.light .plate ul{color:#444}
+.plate::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--y);transition:width .4s}.plate:hover::after{width:100%}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:48px;align-items:start}
+
+/* header */
+header{position:fixed;inset:0 0 auto 0;z-index:50;background:#111316d9;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:18px;min-height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}.logo b{font:800 24px 'Barlow Condensed';letter-spacing:.06em}.logo small{display:block;font:11px var(--mono);color:var(--mute)}
+nav{display:flex;margin-left:auto;gap:2px}nav a{white-space:nowrap;padding:10px 9px;text-decoration:none;font:600 16px 'Barlow Condensed';letter-spacing:.08em;text-transform:uppercase;color:#c4c8ce;border-bottom:3px solid transparent}nav a.on{color:var(--y);border-color:var(--y)}
+.sec{font-family:var(--mono);font-size:12px;color:var(--y);white-space:nowrap}
+.burger{display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--line);background:none;color:#fff;font-size:22px}
+#bar{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:var(--y)}
+@media(max-width:1340px){.burger{display:block}nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--k);padding:10px 22px 20px;margin:0}header.open nav{display:flex}nav a{padding:13px 0;border-bottom:1px solid var(--line)}.sec{margin-left:auto}.burger{margin-left:0}}
+
+/* intro video */
+#intro{height:420vh;position:relative;background:#000}
+#intro .pin{position:sticky;top:0;height:100vh;overflow:hidden}
+#vid,#intro .post{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#intro::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none}
+.pin::after{content:"";position:absolute;inset:0;background:linear-gradient(#000a,#0000 35%,#0000 55%,#000c);z-index:1}
+.caps{position:absolute;inset:0;z-index:2;display:grid;align-items:end;padding:0 22px 18vh}
+.cap{grid-area:1/1;opacity:0;transform:translateY(40px);transition:opacity .5s,transform .5s}.cap.on{opacity:1;transform:none}
+.cap h1{max-width:12ch;text-shadow:0 4px 30px #000a}.cap h1 em{font-style:normal;color:var(--y)}.cap p{font-size:20px;color:#d7dadf}
+.cue{position:absolute;z-index:2;right:22px;bottom:34px;text-align:right;color:#fff}
+.cue i{display:block;width:2px;height:54px;margin:8px 0 0 auto;background:linear-gradient(var(--y),transparent);animation:cue 1.4s infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.ip{position:absolute;z-index:2;left:22px;right:22px;bottom:34px;max-width:360px;height:4px;background:#ffffff30}.ip i{display:block;height:100%;width:0;background:var(--y)}
+.ipl{position:absolute;z-index:2;left:22px;bottom:46px;color:#fff;font:12px var(--mono)}
+
+/* home */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:30px;align-items:center;min-height:80vh}
+.hero h1 span{color:var(--y)}.hero .lead{font-size:20px;color:#b9bec5}.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.stage{position:relative;height:min(62vh,560px);border:1px solid var(--line);background:radial-gradient(circle at 50% 42%,#ffc40022,transparent 65%)}
+.stage canvas{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+.stage .hint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);font:12px var(--mono);color:var(--mute);white-space:nowrap}
+.cr{position:absolute;width:22px;height:22px;border:2px solid var(--y)}.cr.a{top:-2px;left:-2px;border-right:0;border-bottom:0}.cr.b{top:-2px;right:-2px;border-left:0;border-bottom:0}.cr.c{bottom:-2px;left:-2px;border-right:0;border-top:0}.cr.d{bottom:-2px;right:-2px;border-left:0;border-top:0}
+.stats{background:var(--y);color:#111}.stats .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px;padding-top:34px;padding-bottom:34px}
+.stat b{display:block;font:800 clamp(44px,5.5vw,70px)/1 'Barlow Condensed'}.stat span{font:600 13px var(--mono);text-transform:uppercase;letter-spacing:.06em}
+@media(max-width:860px){.hero{grid-template-columns:1fr;min-height:0}.stage{height:360px}}
+
+/* about */
+.big{position:absolute;right:-1vw;top:20px;font:800 clamp(160px,28vw,420px)/.8 'Barlow Condensed';color:transparent;-webkit-text-stroke:2px #15171a14;pointer-events:none;will-change:transform}
+.tl{border-left:4px solid var(--y);padding-left:22px;display:grid;gap:18px;margin-top:24px}.tl b{display:block;font:800 30px 'Barlow Condensed'}
+
+/* packaging */
+.studio{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start}
+.vstage{position:relative;height:min(68vh,600px);border:1px solid var(--line);background:radial-gradient(circle at 50% 40%,#ffc40026,#0000 70%),#0d0f11}
+.vstage canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.vbar{position:absolute;left:10px;right:10px;bottom:10px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.vbar button,.mlist button{min-height:44px;padding:0 14px;border:1px solid var(--line);background:#111316cc;color:#fff;font:600 15px 'Barlow Condensed';letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.vbar button[aria-pressed=true],.mlist button[aria-pressed=true]{background:var(--y);color:#111;border-color:var(--y)}.vbar .open{background:var(--y);color:#111;border-color:var(--y)}
+.mlist{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 18px}
+.fallback{display:grid;place-items:center;height:100%;text-align:center;padding:20px;color:var(--mute)}
+.kv{display:grid;gap:8px;margin:14px 0}.kv div{display:flex;gap:12px;border-bottom:1px solid var(--line);padding-bottom:8px}.kv b{width:7em;flex:none;font:600 13px var(--mono);text-transform:uppercase;color:var(--y)}
+@media(max-width:900px){.studio{grid-template-columns:1fr}.vstage{height:420px}}
+
+/* infrastructure */
+.steps{position:relative;display:grid;gap:0;margin-top:36px;padding-left:64px}
+.steps::before,.steps .fill{content:"";position:absolute;left:21px;top:0;width:4px;background:var(--line)}.steps::before{bottom:0}.steps .fill{height:0;background:var(--y)}
+.step{position:relative;padding:0 0 44px;opacity:.35;transition:opacity .4s}.step:last-child{padding-bottom:0}.step.on{opacity:1}
+.step::before{content:attr(data-n);position:absolute;left:-64px;top:0;width:46px;height:46px;display:grid;place-items:center;background:var(--k);border:3px solid var(--line);font:700 15px var(--mono);transition:.4s}
+.step.on::before{background:var(--y);color:#111;border-color:var(--y)}
+.step b{display:block;font:800 30px 'Barlow Condensed';text-transform:uppercase}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)}th{font:600 12px var(--mono);color:var(--y);text-transform:uppercase}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font:12px var(--mono);color:var(--y)}}
+
+/* team + why */
+.ppl .ph0{aspect-ratio:1;display:grid;place-items:center;font:800 90px 'Barlow Condensed';color:#fff;position:relative;margin:-24px -24px 20px}.ppl .ph0 small{position:absolute;left:10px;bottom:10px;font:11px var(--mono);background:#000a;padding:2px 8px}
+.why .plate b.big2{display:block;font:800 64px/1 'Barlow Condensed';color:var(--y);margin-bottom:10px}
+.why .plate h3{font-size:24px}
+
+/* forms */
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.form .full{grid-column:1/-1}
+label{display:block;font:600 13px var(--mono);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;color:#c4c8ce}.req{color:var(--y)}
+input,select,textarea{width:100%;font:17px Barlow,sans-serif;padding:13px 14px;border:1px solid var(--line);border-radius:0;background:#0d0f11;color:#fff}
+.err{color:#ff7a7a;font-size:14px;min-height:1em;margin:0 0 8px}.done{border:2px solid #1fa855;padding:24px;margin-top:20px}
+.loc{border:1px solid var(--line);background:var(--k2);padding:20px;margin-bottom:12px}.loc .btn{margin-top:10px}
+.phone{font:800 clamp(34px,5vw,60px)/1 'Barlow Condensed';color:var(--y);text-decoration:none}
+@media(max-width:700px){.form{grid-template-columns:1fr}}
+
+footer{background:#000;padding:48px 0 28px;color:#aaa}footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px}footer a{color:#fff;text-decoration:none}footer h3{color:#fff;font-size:20px}footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.wafab{position:fixed;right:18px;bottom:18px;z-index:60;width:58px;height:58px;border-radius:50%;background:#1fa855;display:grid;place-items:center;box-shadow:0 8px 24px #0006}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}#intro{height:100vh}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header id="hdr">
+  <div class="wrap hd">
+    <a class="logo" href="#intro" aria-label="Ajay Offset start">
+      <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M20 2v36M2 20h36" stroke="#fff" stroke-width="2.5"/><circle cx="20" cy="20" r="5" fill="#ffc400"/></svg>
+      <span><b>AJAY OFFSET</b><small>PRINT · PACK · SINCE 1972</small></span>
+    </a>
+    <span class="sec" id="secLabel" aria-live="off">00 / INTRO</span>
+    <nav id="nav" aria-label="Main">
+      <a href="#home">Home</a><a href="#about">About us</a><a href="#services">Services</a><a href="#packaging">Packaging</a><a href="#infrastructure">Infrastructure</a><a href="#team">Our team</a><a href="#why">Why us</a><a href="#enquiry">Enquiry</a><a href="#contact">Contact</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+  </div>
+  <div id="bar"></div>
+</header>
+
+<!-- ===== INTRO: scroll scrubs the video ===== -->
+<div id="intro" data-label="00 / INTRO">
+  <div class="pin">
+    <video id="vid" src="floor.mp4" poster="poster.jpg" muted playsinline preload="auto" aria-hidden="true"></video>
+    <div class="caps wrap">
+      <div class="cap on"><p class="mono" style="color:var(--y)">Established 1972 · Ahmedabad</p><h1>Where print <em>comes alive</em></h1><p>Keep scrolling. Walk the floor.</p></div>
+      <div class="cap"><p class="mono" style="color:var(--y)">50+ years · 100M+ products</p><h1>Every press. <em>Every job.</em></h1><p>Offset printing, finishing and packaging under one roof.</p></div>
+      <div class="cap"><p class="mono" style="color:var(--y)">Printing &amp; packaging</p><h1>Ajay <em>Offset</em></h1><p>Complete solutions for 500+ clients across Gujarat.</p></div>
+    </div>
+    <span class="ipl" id="ipl">00%</span><div class="ip"><i id="ipb"></i></div>
+    <div class="cue mono">Scroll<i></i></div>
+  </div>
+</div>
+<div class="haz"></div>
+
+<main>
+<!-- ===== HOME ===== -->
+<section class="s dark" id="home" data-label="01 / HOME">
+  <div class="wrap hero">
+    <div>
+      <p class="tag mono rv">Established 1972 · Ahmedabad, Gujarat</p>
+      <h1 class="rv" style="--d:.1s">Complete printing &amp; <span>packaging</span> solutions</h1>
+      <p class="lead rv" style="--d:.2s">From books, brochures and stationery to custom printed boxes and labels, Ajay Offset has printed for businesses and institutions for more than 50 years.</p>
+      <div class="acts rv" style="--d:.3s"><a class="btn" href="#enquiry">Request a quote</a><a class="btn wa" id="heroWa" href="#">WhatsApp us</a><a class="btn o" href="#packaging">Explore in 3D</a></div>
+    </div>
+    <div class="stage rv" style="--d:.2s"><i class="cr a"></i><i class="cr b"></i><i class="cr c"></i><i class="cr d"></i>
+      <canvas id="heroCv" tabindex="0" aria-label="3D gift box that opens as you scroll. Drag to rotate."></canvas><span class="hint">DRAG TO ROTATE · SCROLL TO OPEN</span></div>
+  </div>
+</section>
+<div class="stats"><div class="wrap" id="statRow"></div></div>
+
+<!-- ===== ABOUT ===== -->
+<section class="s light" id="about" data-label="02 / ABOUT US" style="overflow:hidden">
+  <div class="big" id="big1972" aria-hidden="true">1972</div>
+  <div class="wrap" style="position:relative">
+    <p class="tag mono rv">About us</p><h2 class="rv">Five decades of ink,<br>paper &amp; board</h2>
+    <div class="two" style="margin-top:30px">
+      <div class="rv"><p style="font-size:20px">Ajay Offset was established in 1972. Over more than five decades the business has grown from printing into complete printing and packaging solutions, delivering over 100 million products to more than 500 clients.</p>
+        <div class="tl">
+          <div><b>1972</b>Ajay Offset is established.</div>
+          <div><b><span class="ph">Year</span></b><span class="ph">Milestone to be added</span></div>
+          <div><b>Today</b>Two locations: Bansidhar Estate, Ahmedabad and Chancharvadi, Changodar.</div>
+        </div></div>
+      <div class="grid rv" style="--d:.15s;grid-template-columns:1fr 1fr">
+        <div class="plate"><span class="n">PHILOSOPHY</span><p>Quality-focused production, timely delivery and long-term relationships.</p></div>
+        <div class="plate"><span class="n">GROWTH</span><p>From printing to a complete printing and packaging partner.</p></div>
+        <div class="plate"><span class="n">MISSION</span><p>Dependable, well-finished printing and packaging, on time, from one trusted partner.</p></div>
+        <div class="plate"><span class="n">VISION</span><p>The first choice in Gujarat for complete printing and packaging solutions.</p></div>
+        <p class="note mute" style="grid-column:1/-1;font-size:13px;margin:8px 0 0">Mission and vision are draft wording for Ajay Offset to confirm. Founder story to be added.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section class="s dark" id="services" data-label="03 / OUR SERVICES">
+  <div class="wrap"><p class="tag mono rv">Our services</p><h2 class="rv">Everything printed.<br><span style="color:var(--y)">One roof.</span></h2>
+    <div class="grid" id="svcGrid" style="margin-top:34px"></div></div>
+</section>
+<div class="haz"></div>
+
+<!-- ===== PACKAGING ===== -->
+<section class="s mid" id="packaging" data-label="04 / PACKAGING SOLUTIONS">
+  <div class="wrap"><p class="tag mono rv">Packaging solutions</p><h2 class="rv">Boxes that <span style="color:var(--y)">open</span><br>as you watch</h2>
+    <p class="mute rv" style="max-width:60ch">Our dedicated packaging division: cartons, rigid boxes, labels and custom printed packaging. Rotate, zoom and open each product below.</p>
+    <div class="studio" style="margin-top:30px">
+      <div class="vstage rv" id="vStage"><canvas id="vCv" tabindex="0" aria-label="3D product viewer. Arrow keys rotate, plus and minus zoom, O opens or closes."></canvas>
+        <div class="vbar" id="vBar"><button class="open" data-act="open">Close</button><button data-view="q">3/4</button><button data-view="front">Front</button><button data-view="back">Back</button><button data-view="side">Side</button><button data-view="top">Top</button><button data-act="in" aria-label="Zoom in">＋</button><button data-act="out" aria-label="Zoom out">－</button><button data-act="spin" aria-pressed="true">360°</button></div></div>
+      <div class="rv" style="--d:.15s"><h3>Packaging</h3><div class="mlist" id="mPack"></div><h3>Printed products</h3><div class="mlist" id="mPrint"></div><div class="plate" id="mInfo"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== INFRASTRUCTURE ===== -->
+<section class="s dark" id="infrastructure" data-label="05 / OUR INFRASTRUCTURE">
+  <div class="wrap"><p class="tag mono rv">Our infrastructure</p><h2 class="rv">From brief to<br><span style="color:var(--y)">dispatch</span></h2>
+    <p class="mute rv">Printing, finishing and packaging production across two locations in Gujarat. Follow a job through the plant.</p>
+    <div class="steps" id="steps"><span class="fill" id="stepFill"></span>
+      <div class="step" data-n="01"><b>Enquiry &amp; brief</b><span class="mute">Requirement, quantity, size and finish agreed.</span></div>
+      <div class="step" data-n="02"><b>Prepress</b><span class="mute">Artwork checked and prepared for print.</span></div>
+      <div class="step" data-n="03"><b>Printing</b><span class="mute">Offset printing on the selected stock.</span></div>
+      <div class="step" data-n="04"><b>Finishing</b><span class="mute">Lamination, UV, binding, cutting and creasing as needed.</span></div>
+      <div class="step" data-n="05"><b>Quality check</b><span class="mute">Output inspected before packing.</span></div>
+      <div class="step" data-n="06"><b>Packing &amp; dispatch</b><span class="mute">Packed and delivered on schedule.</span></div>
+    </div>
+    <div class="grid" style="margin-top:70px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">
+      <div class="plate rv"><span class="n">PRINTING FACILITY</span><p><span class="ph">Facility size, layout and capacity to be added</span></p></div>
+      <div class="plate rv" style="--d:.08s"><span class="n">FINISHING</span><p>Lamination, UV and binding offered in-house.</p><p><span class="ph">Equipment details to be added</span></p></div>
+      <div class="plate rv" style="--d:.16s"><span class="n">PACKAGING PRODUCTION</span><p><span class="ph">Process details to be added</span></p></div>
+      <div class="plate rv" style="--d:.24s"><span class="n">QUALITY CONTROL</span><p><span class="ph">Procedures to be added</span></p></div>
+    </div>
+    <h3 style="margin-top:60px">Printing machinery</h3>
+    <table class="stack"><thead><tr><th>Machine</th><th>Type</th><th>Colours / format</th><th>Use</th></tr></thead><tbody id="machRows"></tbody></table>
+    <p class="mute" style="font-size:13px;margin-top:10px">Machinery specifications will be filled in once supplied by Ajay Offset.</p>
+  </div>
+</section>
+
+<!-- ===== TEAM ===== -->
+<section class="s light" id="team" data-label="06 / OUR TEAM">
+  <div class="wrap"><p class="tag mono rv">Our team</p><h2 class="rv">The people who<br>run the press</h2>
+    <div class="grid ppl" id="pplGrid" style="margin-top:34px"></div></div>
+</section>
+
+<!-- ===== WHY ===== -->
+<section class="s dark why" id="why" data-label="07 / WHY CHOOSE AJAY OFFSET">
+  <div class="wrap"><p class="tag mono rv">Why choose Ajay Offset</p><h2 class="rv">Built on<br><span style="color:var(--y)">fifty years</span></h2>
+    <div class="grid" id="whyGrid" style="margin-top:34px"></div>
+    <div class="chips mono mute rv" style="margin-top:40px">Industries we serve: <span id="indList"></span></div></div>
+</section>
+<div class="haz"></div>
+
+<!-- ===== ENQUIRY ===== -->
+<section class="s mid" id="enquiry" data-label="08 / CLIENT ENQUIRY">
+  <div class="wrap" style="max-width:960px"><p class="tag mono rv">Client enquiry system</p><h2 class="rv">Request a <span style="color:var(--y)">quotation</span></h2>
+    <p class="mute rv">Tell us what you need. Your enquiry goes straight to our team on WhatsApp.</p>
+    <form class="form rv" id="qForm" novalidate style="margin-top:26px">
+      <div><label for="q-name">Your name <span class="req">*</span></label><input id="q-name" name="name" autocomplete="name" required></div>
+      <div><label for="q-company">Company name</label><input id="q-company" name="company" autocomplete="organization"></div>
+      <div><label for="q-phone">Phone number <span class="req">*</span></label><input id="q-phone" name="phone" type="tel" autocomplete="tel" required></div>
+      <div><label for="q-email">Email address</label><input id="q-email" name="email" type="email" autocomplete="email"></div>
+      <div><label for="q-cat">Product category <span class="req">*</span></label><select id="q-cat" name="category" required></select></div>
+      <div><label for="q-qty">Quantity required</label><input id="q-qty" name="quantity" inputmode="numeric" placeholder="e.g. 5,000"></div>
+      <div><label for="q-size">Size</label><input id="q-size" name="size" placeholder="e.g. A4, or 200 × 150 × 80 mm"></div>
+      <div><label for="q-mat">Material preference</label><input id="q-mat" name="material" placeholder="paper / board type, GSM"></div>
+      <div><label for="q-fin">Finishing preference</label><input id="q-fin" name="finishing" placeholder="matt lamination, spot UV, binding"></div>
+      <div><label for="q-file">Upload reference design</label><input id="q-file" name="file" type="file" accept="image/*,.pdf,.ai,.cdr,.psd,.zip"></div>
+      <div class="full"><label for="q-spec">Product specifications</label><textarea id="q-spec" name="specs" rows="3" placeholder="Pages, colours, paper, print sides…"></textarea></div>
+      <div class="full"><label for="q-desc">Project description</label><textarea id="q-desc" name="description" rows="4"></textarea></div>
+      <div class="full"><p class="err" id="qErr" role="alert"></p><button class="btn" type="submit">Prepare my enquiry</button></div>
+    </form>
+    <div class="done" id="qDone" hidden tabindex="-1"><h3>Your enquiry is ready</h3><p>Tap below to send it to Ajay Offset on WhatsApp (+91 99139 79966). <span id="qFileNote"></span></p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn wa" id="qWa" href="#">Send on WhatsApp</a><button class="btn o" type="button" id="qCopy">Copy details</button><button class="btn o" type="button" id="qNew">New enquiry</button></div></div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="s dark" id="contact" data-label="09 / CONTACT US">
+  <div class="wrap"><p class="tag mono rv">Contact us</p><h2 class="rv">Call. Message.<br><span style="color:var(--y)">Visit.</span></h2>
+    <div class="two" style="margin-top:30px">
+      <div class="rv"><p class="mono mute" style="margin:0">Phone / WhatsApp</p><a class="phone" href="tel:+919913979966">+91 99139 79966</a>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 28px"><a class="btn" href="tel:+919913979966">Call now</a><a class="btn wa" id="cWa" href="#">WhatsApp</a></div><div id="contactLoc"></div></div>
+      <div class="plate rv" style="--d:.12s"><h3>Send us a message</h3>
+        <form id="cForm" novalidate style="display:grid;gap:14px">
+          <div><label for="c-name">Name</label><input id="c-name" autocomplete="name" required></div>
+          <div><label for="c-phone">Phone</label><input id="c-phone" type="tel" autocomplete="tel" required></div>
+          <div><label for="c-type">Enquiry type</label><select id="c-type"><option>New quotation</option><option>Existing order</option><option>Bulk / long-term supply</option><option>General question</option></select></div>
+          <div><label for="c-msg">Message</label><textarea id="c-msg" rows="4" required></textarea></div>
+          <p class="err" id="cErr" role="alert"></p><button class="btn" type="submit">Prepare message</button><a class="btn wa" id="cSend" href="#" hidden>Send on WhatsApp</a>
+        </form></div>
+    </div></div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <div><h3>AJAY OFFSET</h3><p>Complete printing and packaging solutions since 1972.</p><p><a href="tel:+919913979966">+91 99139 79966</a></p></div>
+  <div><h3>Explore</h3><ul><li><a href="#about">About us</a></li><li><a href="#services">Services</a></li><li><a href="#packaging">Packaging</a></li><li><a href="#infrastructure">Infrastructure</a></li><li><a href="#enquiry">Request a quote</a></li></ul></div>
+  <div><h3>Visit</h3><p style="font-size:15px">C-12, C-13, C-15, Bansidhar Estate, Ahmedabad<br>Block 172, Chancharvadi, Vasna, Changodar</p></div>
+</div><div class="wrap" style="display:block;margin-top:24px;font-size:13px;color:#777">© <span id="yr"></span> Ajay Offset · Sample artwork and placeholders are illustrations, not finished client work.</div></footer>
+<a class="wafab" id="fabWa" href="#" aria-label="Chat on WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg></a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const SITE={
+  whatsapp:'919913979966',
+  stats:[[1972,'','Established',1],[50,'+','Years of experience'],[100,'M+','Products delivered'],[500,'+','Clients served'],[50,'+','Careers created']],
+  locations:[{name:'Ahmedabad',addr:'C-12, C-13, C-15, Bansidhar Estate, Ahmedabad, Gujarat, India'},{name:'Changodar',addr:'Block 172, Chancharvadi, Vasna, Changodar, Gujarat, India'}],
+  services:[
+    ['Books & Magazines','Books and magazines printed and bound to your page count, size and stock.',['Books and textbooks','Magazines','Annual reports','Souvenirs']],
+    ['Brochures & Catalogues','Folded brochures and multi-page catalogues that present your products clearly.',['Product catalogues','Company profiles','Price lists']],
+    ['Packaging Boxes','Printed folding cartons and boxes made to your product size.',['Product boxes','Retail cartons','Gift boxes']],
+    ['Labels & Stickers','Labels and stickers for bottles, jars, cartons and promotions.',['Product labels','Barcode stickers','Sealing stickers']],
+    ['Flyers & Posters','Single-sheet flyers, leaflets and posters for promotions and events.',['Promotional flyers','Event posters','Handbills']],
+    ['Letterheads & Business Cards','Corporate stationery that keeps your brand consistent.',['Letterheads','Business cards','Bill books and forms']],
+    ['Files & Folders','Printed presentation folders and files for offices and institutions.',['Presentation folders','Office files','Conference kits']],
+    ['Diaries, Calendars & Notebooks','Branded diaries, wall and desk calendars and notebooks.',['Corporate diaries','Calendars','Notebooks']],
+    ['Government & Institutional','Printing for government departments, schools and institutions.',['Forms and registers','Reports','Educational material']],
+    ['Lamination, UV & Binding','Finishing that protects and lifts printed work.',['Lamination','UV coating','Binding']]],
+  packaging:[['carton','Printed paperboard cartons that fold flat for storage and assemble quickly.'],['rigid','Sturdy two-piece boxes with a lift-off lid for higher-value products.'],['custom','Boxes made to your product size and printed with your artwork.'],['retail','Shelf-ready packaging designed to stand out in stores.'],['food','Printed cartons and boxes for food products.'],['pharma','Cartons for medicines and healthcare products.'],['fmcg','Packaging for fast-moving consumer goods in large runs.'],['gift','Gift boxes with a premium feel for festivals, corporate gifting and launches.'],['bottle','Labels printed to fit your containers and brand.'],['book','Books printed and bound to your page count, size and stock.'],['catalogue','Multi-page catalogues that present your products clearly.'],['diary','Branded diaries for corporate gifting and daily use.']],
+  leaders:[{name:'Madhvesh Patel',role:'Main Owner',extra:'Vice President, Ahmedabad Printing Press Association',c:'#e4007c'},{name:'Ved Patel',role:'Partner',c:'#009fe3'},{name:'Dev Patel',role:'Partner',c:'#2b3037'}],
+  industries:['FMCG','Food & beverages','Pharmaceutical','Retail','Education','Corporate','Government','Manufacturing','Institutions'],
+  why:[['1972','Established in 1972','A printing business with roots going back more than five decades.'],['50+','Years of experience','Long experience across print and packaging.'],['100M+','Products delivered','Over 100 million products delivered.'],['500+','Clients served','Trusted by more than 500 clients.'],['1','Complete solutions','Printing, packaging and finishing from one partner.'],['QC','Quality-focused production','Every job checked before it leaves.'],['ON','Timely delivery','Schedules agreed up front and kept.'],['∞','Long-term relationships','Many clients come back year after year.']]
+};
+const MODELS={
+  carton:{name:'Folding carton',type:'flap',dims:[1.4,1,.8],pal:['#e4007c','#ffffff','#ffd400'],art:['YOUR BRAND','Folding carton']},
+  custom:{name:'Custom printed box',type:'flap',dims:[1.2,1.2,1.2],pal:['#009fe3','#ffffff','#ffd400'],art:['YOUR BRAND','Custom size & print']},
+  retail:{name:'Retail box',type:'flap',dims:[1,1.6,.6],pal:['#ffd400','#141414','#e4007c'],art:['YOUR BRAND','Retail ready']},
+  food:{name:'Food carton',type:'flap',dims:[1.6,.7,1.1],pal:['#f28c28','#ffffff','#7a2e00'],art:['FRESH','Food carton']},
+  pharma:{name:'Pharmaceutical carton',type:'flap',dims:[1.4,.5,.55],pal:['#ffffff','#0b5d8f','#e4007c'],art:['MEDICINE','10 × 10 tablets']},
+  fmcg:{name:'FMCG pack',type:'flap',dims:[1.2,1.3,.7],pal:['#1f9d55','#ffffff','#ffd400'],art:['DAILY','FMCG pack']},
+  rigid:{name:'Rigid box',type:'lift',dims:[1.5,.7,1.1],pal:['#141414','#ffd400','#ffd400'],art:['PREMIUM','Rigid box']},
+  gift:{name:'Gift box',type:'lift',ribbon:'#e4007c',dims:[1.3,.9,1.3],pal:['#ffffff','#e4007c','#e4007c'],art:['GIFT','Premium packaging']},
+  bottle:{name:'Labelled bottle',type:'bottle',pal:['#fff4c2','#141414','#e4007c'],art:['YOUR LABEL','Custom labels']},
+  book:{name:'Book',type:'book',dims:[1.1,1.5,.3],pal:['#e4007c','#ffffff','#ffd400'],art:['BOOK TITLE','Author name']},
+  catalogue:{name:'Catalogue',type:'book',dims:[1.2,1.6,.08],pal:['#009fe3','#ffffff','#ffd400'],art:['CATALOGUE','Product range']},
+  diary:{name:'Diary',type:'book',dims:[1,1.4,.22],pal:['#141414','#ffd400','#ffd400'],art:['2027','Corporate diary']}
+};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const wa=t=>'https://wa.me/'+SITE.whatsapp+'?text='+encodeURIComponent(t);
+const small=matchMedia('(max-width:820px)').matches,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- static content ---------- */
+$('#statRow').innerHTML=SITE.stats.map(([n,s,l,raw])=>`<div class="stat"><b data-n="${n}" data-s="${s}" data-raw="${raw||''}">${raw?n:n+s}</b><span>${l}</span></div>`).join('');
+const pad=n=>String(n).padStart(2,'0');
+$('#svcGrid').innerHTML=SITE.services.map(([n,d,u],i)=>`<div class="plate rv" style="--d:${(i%3)*.08}s"><span class="n">${pad(i+1)} /</span><h3>${esc(n)}</h3><p>${esc(d)}</p><ul>${u.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p style="margin-top:14px"><a href="#enquiry" data-enq="${esc(n)}" style="color:var(--y);font:700 15px 'Barlow Condensed';letter-spacing:.08em;text-transform:uppercase">Enquire →</a></p></div>`).join('');
+$('#machRows').innerHTML=[1,2,3,4].map(i=>`<tr><td data-l="Machine"><span class="ph">Machine ${i}</span></td><td data-l="Type"><span class="ph">To be supplied</span></td><td data-l="Colours"><span class="ph">To be supplied</span></td><td data-l="Use"><span class="ph">To be supplied</span></td></tr>`).join('');
+$('#pplGrid').innerHTML=SITE.leaders.map((l,i)=>`<div class="plate rv" style="--d:${i*.1}s"><div class="ph0" style="background:${l.c}">${l.name.split(' ').map(w=>w[0]).join('')}<small>PHOTO COMING SOON</small></div><h3>${l.name}</h3><p style="color:var(--ink);font-weight:600;margin:0 0 4px">${l.role}</p>${l.extra?`<p style="color:#b58b00;font-weight:600">${l.extra}</p>`:''}<p><span class="ph" style="color:#777">Introduction to be added</span></p></div>`).join('');
+$('#whyGrid').innerHTML=SITE.why.map(([b,t,d],i)=>`<div class="plate rv" style="--d:${(i%4)*.08}s"><b class="big2">${b}</b><h3>${t}</h3><p>${d}</p></div>`).join('');
+$('#indList').textContent=SITE.industries.join(' · ');
+const maps=a=>'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(a);
+$('#contactLoc').innerHTML=SITE.locations.map((l,i)=>`<div class="loc"><h3>Location ${i+1} – ${l.name}</h3><div>${esc(l.addr)}</div><a class="btn o" href="${maps(l.addr)}" target="_blank" rel="noopener">Directions</a></div>`).join('');
+$('#q-cat').innerHTML='<option value="">Choose a category</option>'+[...SITE.services.map(s=>s[0]),...Object.values(MODELS).map(m=>m.name),'Other'].map(n=>`<option>${esc(n)}</option>`).join('');
+$('#yr').textContent=new Date().getFullYear();
+['#heroWa','#cWa','#fabWa'].forEach(s=>{$(s).href=wa('Hello Ajay Offset, I would like to enquire about printing / packaging.');$(s).target='_blank';$(s).rel='noopener'});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-enq]');if(!b)return;const sel=$('#q-cat'),v=b.dataset.enq;sel.value=[...sel.options].some(o=>o.value===v)?v:'Other';if(sel.value==='Other'&&!$('#q-desc').value)$('#q-desc').value='Regarding: '+v});
+
+/* ---------- forms ---------- */
+const F=[['name','Name'],['company','Company'],['phone','Phone'],['email','Email'],['category','Product category'],['quantity','Quantity'],['size','Size'],['material','Material'],['finishing','Finishing'],['specs','Specifications'],['description','Project description']];
+let qText='';
+$('#qForm').onsubmit=e=>{e.preventDefault();const f=e.target,v=n=>f.elements[n].value.trim();
+  const err=!v('name')?'Please enter your name.':v('phone').replace(/\D/g,'').length<10?'Please enter a valid phone number.':!v('category')?'Please choose a product category.':(v('email')&&!f.elements.email.checkValidity())?'Please check the email address.':'';
+  $('#qErr').textContent=err;if(err)return;const file=f.elements.file.files[0];
+  qText='*New quotation enquiry – Ajay Offset website*\n'+F.filter(([n])=>v(n)).map(([n,l])=>`${l}: ${v(n)}`).join('\n')+(file?`\nReference design: ${file.name} (attaching in chat)`:'');
+  $('#qWa').href=wa(qText);$('#qWa').target='_blank';$('#qWa').rel='noopener';
+  $('#qFileNote').textContent=file?`WhatsApp links cannot carry files, so please attach "${file.name}" in the chat after it opens.`:'';
+  f.hidden=true;$('#qDone').hidden=false;$('#qDone').focus()};
+$('#qCopy').onclick=async()=>{try{await navigator.clipboard.writeText(qText.replace(/\*/g,''));$('#qCopy').textContent='Copied'}catch(x){$('#qCopy').textContent='Copy not available'}};
+$('#qNew').onclick=()=>{$('#qForm').reset();$('#qForm').hidden=false;$('#qDone').hidden=true;$('#qCopy').textContent='Copy details'};
+$('#cForm').onsubmit=e=>{e.preventDefault();const n=$('#c-name').value.trim(),p=$('#c-phone').value.trim(),m=$('#c-msg').value.trim();
+  const err=!n?'Please enter your name.':p.replace(/\D/g,'').length<10?'Please enter a valid phone number.':!m?'Please write a message.':'';$('#cErr').textContent=err;if(err)return;
+  const s=$('#cSend');s.href=wa(`*Website message – ${$('#c-type').value}*\nName: ${n}\nPhone: ${p}\n${m}`);s.target='_blank';s.rel='noopener';s.hidden=false;s.focus()};
+
+/* ---------- scroll choreography ---------- */
+const vid=$('#vid'),intro=$('#intro'),caps=$$('.cap'),vh=()=>innerHeight;
+let dur=0,cur=0,ip=0;
+vid.addEventListener('loadedmetadata',()=>dur=vid.duration);
+const unlock=()=>{vid.play().then(()=>vid.pause()).catch(()=>{});removeEventListener('touchstart',unlock)};addEventListener('touchstart',unlock,{passive:true});
+function introProg(){const r=intro.getBoundingClientRect();return cl(-r.top/Math.max(1,r.height-vh()),0,1)}
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);countUp(x.target)}}),{threshold:.12});
+$$('.rv').forEach(el=>io.observe(el));
+const cio=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){cio.unobserve(x.target);countUp(x.target)}}),{threshold:.5});$$('.stat').forEach(s=>cio.observe(s));
+function countUp(el){const b=el.querySelector?.('b[data-n]');if(!b||b.dataset.done||reduce)return;b.dataset.done=1;const n=+b.dataset.n,s=b.dataset.s,raw=b.dataset.raw,t0=performance.now();
+  (function f(t){const k=cl((t-t0)/1400,0,1),e=1-Math.pow(1-k,3);b.textContent=Math.round(raw?1900+(n-1900)*e:n*e)+(raw?'':s);if(k<1)requestAnimationFrame(f)})(t0)}
+const secs=$$('section[data-label],#intro'),links=$$('#nav a');
+function frame(){
+  const p=introProg();ip=p;
+  if(dur&&!reduce){const target=p*(dur-.05);cur+=(target-cur)*.18;if(!vid.seeking&&Math.abs(vid.currentTime-cur)>1/60)vid.currentTime=cur}
+  const ci=Math.min(caps.length-1,Math.floor(p*caps.length));caps.forEach((c,i)=>c.classList.toggle('on',i===ci));
+  vid.style.transform=`scale(${1+p*.12})`;$('#ipb').style.width=p*100+'%';$('#ipl').textContent=pad(Math.round(p*100))+'%';
+  // header: section label, active link, page progress
+  let act=secs[0];secs.forEach(s=>{if(s.getBoundingClientRect().top<=vh()*.4)act=s});
+  $('#secLabel').textContent=act.dataset.label;links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+act.id));
+  $('#bar').style.width=cl(scrollY/(document.documentElement.scrollHeight-vh()),0,1)*100+'%';
+  // about: giant 1972 drifts
+  const ab=$('#about').getBoundingClientRect();$('#big1972').style.transform=`translateY(${(ab.top-vh()*.5)*.25}px)`;
+  // infrastructure: job line fills as you scroll
+  const st=$('#steps').getBoundingClientRect(),sp=cl((vh()*.65-st.top)/st.height,0,1);
+  $('#stepFill').style.height=sp*100+'%';$$('.step').forEach((s,i)=>s.classList.toggle('on',sp>=i/6+.02));
+  requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+$('#burger').onclick=()=>{const o=$('#hdr').classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)};
+$('#nav').onclick=()=>$('#hdr').classList.remove('open');
+
+/* ================= 3D ================= */
+const has3D=!!window.THREE&&(()=>{try{const c=document.createElement('canvas');return!!(c.getContext('webgl')||c.getContext('experimental-webgl'))}catch(e){return false}})();
+function art(lines,[bg,fg,ac],W=512,H=512,mini){
+  const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+  g.fillStyle=bg;g.fillRect(0,0,W,H);g.fillStyle=ac;g.fillRect(0,H*.74,W,H*.07);g.beginPath();g.arc(W*.82,H*.22,Math.min(W,H)*.1,0,7);g.fill();
+  g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';const f=Math.min(W*(mini?.13:.11),H*.22);
+  g.font=`800 ${f}px 'Barlow Condensed', sans-serif`;g.fillText(lines[0],W/2,H*.46);g.font=`500 ${f*.45}px Barlow, sans-serif`;g.fillText(lines[1]||'',W/2,H*.46+f*.85);
+  g.globalAlpha=.65;g.font=`500 ${Math.max(11,f*.28)}px Barlow, sans-serif`;g.fillText('Sample artwork',W/2,H*.9);
+  const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return t}
+function pageTex(){const c=document.createElement('canvas');c.width=256;c.height=340;const g=c.getContext('2d');g.fillStyle='#f6f3ec';g.fillRect(0,0,256,340);g.fillStyle='#e4007c';g.fillRect(28,30,120,14);g.fillStyle='#bdb8ad';for(let y=64;y<310;y+=14)g.fillRect(28,y,200-(y%42?0:60),5);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t}
+const std=o=>new THREE.MeshStandardMaterial(Object.assign({roughness:.55,metalness:0},o));
+const slab=(x,y,z,m)=>new THREE.Mesh(new THREE.BoxGeometry(x,y,z),m);
+function build(m){
+  const g=new THREE.Group(),[bg,fg,ac]=m.pal,plain=std({color:bg}),inner=std({color:'#d8c7a5',roughness:.9});
+  const M=(inI,artI,tex)=>{const a=Array(6).fill(plain);if(inI!=null)a[inI]=inner;if(tex)a[artI]=std({map:tex,roughness:.45});return a};
+  if(m.type==='flap'||m.type==='lift'){
+    const [w,h,d]=m.dims,t=.025,front=art(m.art,m.pal,512,Math.round(512*h/w)),side=art([m.art[0],''],m.pal,Math.round(512*d/h),512,1),top=art(m.art,m.pal,512,Math.round(512*d/w));
+    const add=(o,x,y,z,p=g)=>{o.position.set(x,y,z);p.add(o);return o};
+    add(slab(w,t,d,M(2)),0,-h/2,0);add(slab(w,h,t,M(5,4,front)),0,0,d/2);add(slab(w,h,t,M(4,5,side)),0,0,-d/2);add(slab(t,h,d,M(0,1,side)),-w/2,0,0);add(slab(t,h,d,M(1,0,side)),w/2,0,0);
+    if(m.type==='flap'){const hinge=add(new THREE.Group(),0,h/2,-d/2);add(slab(w,t,d,M(3,2,top)),0,0,d/2,hinge);const tuck=add(new THREE.Group(),0,0,d,hinge);add(slab(w*.96,t,h*.22,M(null,null)),0,0,h*.11,tuck);
+      return {obj:g,h,update:o=>{hinge.rotation.x=-o*1.95;tuck.rotation.x=Math.PI/2*(1-o)+o*.4}}}
+    const W=w+.06,D=d+.06,sk=.2,lid=add(new THREE.Group(),0,0,0);
+    add(slab(W,t,D,M(3,2,top)),0,0,0,lid);add(slab(W,sk,t,plain),0,-sk/2,D/2,lid);add(slab(W,sk,t,plain),0,-sk/2,-D/2,lid);add(slab(t,sk,D,plain),-W/2,-sk/2,0,lid);add(slab(t,sk,D,plain),W/2,-sk/2,0,lid);
+    if(m.ribbon){const r=std({color:m.ribbon,roughness:.35});add(slab(W+.01,.014,.14,r),0,t/2+.006,0,lid);add(slab(.14,.014,D+.01,r),0,t/2+.006,0,lid);add(slab(W+.012,sk,.14,r),0,-sk/2,0,lid);
+      [-1,1].forEach(s=>{const b=new THREE.Mesh(new THREE.TorusGeometry(.12,.035,10,24),r);b.position.set(s*.12,t/2+.1,0);b.rotation.set(0,s*.5,s*.6);lid.add(b)})}
+    return {obj:g,h,update:o=>{lid.position.set(0,h/2+t/2+o*.75,-o*.45);lid.rotation.x=-o*.5}};
+  }
+  if(m.type==='book'){
+    const [w,h,d]=m.dims,ct=.03,cov=std({color:bg}),pg=std({color:'#f6f3ec',roughness:.95});
+    const pages=slab(w-.05,h-.06,Math.max(.02,d-2*ct),[pg,pg,pg,pg,std({map:pageTex(),roughness:.95}),pg]);pages.position.x=.015;g.add(pages);
+    const back=slab(w,h,ct,cov);back.position.z=-d/2+ct/2;g.add(back);const spine=slab(ct,h,d,cov);spine.position.x=-w/2;g.add(spine);
+    const hinge=new THREE.Group();hinge.position.set(-w/2,0,d/2-ct/2);g.add(hinge);
+    const c=slab(w,h,ct,[cov,cov,cov,cov,std({map:art(m.art,m.pal,512,Math.round(512*h/w)),roughness:.45}),std({color:'#f6f3ec'})]);c.position.x=w/2;hinge.add(c);
+    return {obj:g,h,update:o=>{hinge.rotation.y=-o*2.35}};
+  }
+  const glass=std({color:bg,roughness:.25}),capM=std({color:ac,roughness:.4});
+  g.add(new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,1.3,48),glass));
+  const lab=new THREE.Mesh(new THREE.CylinderGeometry(.425,.425,.72,48,1,true),std({map:art(m.art,m.pal,1024,276),roughness:.5}));lab.rotation.y=Math.PI;g.add(lab);
+  const neck=new THREE.Mesh(new THREE.CylinderGeometry(.18,.42,.25,48),glass);neck.position.y=.775;g.add(neck);
+  const cap=new THREE.Mesh(new THREE.CylinderGeometry(.21,.21,.24,32),capM);g.add(cap);
+  return {obj:g,h:1.3,update:o=>{cap.position.y=1.02+o*.55;cap.rotation.y=o*4}};
+}
+function stage(cv,o){
+  let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:!small,alpha:true})}catch(e){return null}
+  R.setPixelRatio(Math.min(devicePixelRatio,small?1.5:2));R.outputEncoding=THREE.sRGBEncoding;
+  const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1,.1,100);
+  sc.add(new THREE.HemisphereLight(0xffffff,0x9aa4b2,.9));const dl=new THREE.DirectionalLight(0xffffff,.8);dl.position.set(3,5,4);sc.add(dl);const fl=new THREE.DirectionalLight(0xffffff,.3);fl.position.set(-4,1,-3);sc.add(fl);
+  const pivot=new THREE.Group();sc.add(pivot);
+  const sh=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),gr=g.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(0,0,0,.6)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,128,128);
+    const m=new THREE.Mesh(new THREE.PlaneGeometry(3,3),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));m.rotation.x=-Math.PI/2;sc.add(m);return m})();
+  const S={ry:-.6,rx:.3,tY:-.6,tX:.3,dist:o.dist||5.2,tD:o.dist||5.2,op:0,tO:0,sc:1,auto:!reduce,drag:false,vis:true,m:null};
+  const fit=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
+  new ResizeObserver(fit).observe(cv);new IntersectionObserver(e=>S.vis=e[0].isIntersecting).observe(cv);
+  function set(key){if(S.m)pivot.remove(S.m.obj);S.m=build(MODELS[key]);S.key=key;pivot.add(S.m.obj);sh.position.y=-S.m.h/2-.03;S.sc=.55;S.op=S.tO=0}
+  const tick=()=>{requestAnimationFrame(tick);if(!S.vis||!cv.offsetParent||!S.m)return;
+    if(S.auto&&!S.drag)S.tY+=.005;if(o.scroll)S.tO=o.scroll();
+    S.ry+=(S.tY-S.ry)*.1;S.rx+=(S.tX-S.rx)*.1;S.dist+=(S.tD-S.dist)*.1;S.op+=(S.tO-S.op)*.08;S.sc+=(1-S.sc)*.12;
+    S.m.update(S.op);S.m.obj.scale.setScalar(S.sc);pivot.rotation.set(S.rx,S.ry,0);
+    sh.material.opacity=Math.max(0,1-Math.abs(S.rx)/1.1);cam.position.set(0,.25,S.dist);cam.lookAt(0,0,0);R.render(sc,cam)};
+  const P=new Map();let pd=0;
+  cv.addEventListener('pointerdown',e=>{if(o.zoom)cv.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);S.drag=true});
+  cv.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;const [px,py]=P.get(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);
+    if(P.size===1){S.tY+=(e.clientX-px)*.01;if(o.zoom)S.tX=cl(S.tX+(e.clientY-py)*.01,-.7,1.35)}
+    else if(o.zoom&&P.size===2){const [a,b]=[...P.values()],dd=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd)S.tD=cl(S.tD-(dd-pd)*.012,2.6,8);pd=dd}});
+  const up=e=>{P.delete(e.pointerId);if(P.size<2)pd=0;if(!P.size)S.drag=false};
+  ['pointerup','pointercancel','pointerleave'].forEach(t=>cv.addEventListener(t,up));
+  if(o.zoom)cv.addEventListener('wheel',e=>{e.preventDefault();S.tD=cl(S.tD+e.deltaY*.003,2.6,8)},{passive:false});
+  cv.addEventListener('dblclick',()=>{if(!o.scroll)S.tO=S.tO>.5?0:1;o.onOpen?.(S.tO)});
+  cv.addEventListener('keydown',e=>{const k=e.key;if(k==='ArrowLeft')S.tY-=.3;else if(k==='ArrowRight')S.tY+=.3;else if(k==='ArrowUp'&&o.zoom)S.tX=cl(S.tX-.2,-.7,1.35);else if(k==='ArrowDown'&&o.zoom)S.tX=cl(S.tX+.2,-.7,1.35);else if(k==='+'||k==='=')S.tD=cl(S.tD-.4,2.6,8);else if(k==='-')S.tD=cl(S.tD+.4,2.6,8);else if((k==='o'||k==='O')&&!o.scroll){S.tO=S.tO>.5?0:1;o.onOpen?.(S.tO)}else return;e.preventDefault()});
+  const V={q:[.3,-.6],front:[0,0],back:[0,Math.PI],side:[0,Math.PI/2],top:[1.3,0]};
+  function view(n){const [x,y]=V[n];S.auto=false;S.tX=x;S.tY=y+2*Math.PI*Math.round((S.ry-y)/(2*Math.PI))}
+  fit();tick();return {S,set,view};
+}
+const fb=(el,t)=>{el.innerHTML=`<div class="fallback"><p>3D view isn't available on this device.<br>${t}</p></div>`};
+/* hero box opens as the home section scrolls into place */
+const hero=has3D?stage($('#heroCv'),{dist:5,scroll:()=>{const r=$('#home').getBoundingClientRect();return cl(1-r.top/(vh()*.7),0,1)}}):null;
+if(hero)hero.set('gift');else fb($('.stage'),'Gift box');
+/* packaging studio */
+const mBtn=k=>`<button data-m="${k}" aria-pressed="false">${MODELS[k].name}</button>`;
+const PACK=['carton','rigid','custom','retail','food','pharma','fmcg','gift','bottle'],PRINT=['book','catalogue','diary'];
+$('#mPack').innerHTML=PACK.map(mBtn).join('');$('#mPrint').innerHTML=PRINT.map(mBtn).join('');
+const stu=has3D?stage($('#vCv'),{zoom:1,dist:5.2,onOpen:v=>$('[data-act=open]').textContent=v>.5?'Close':'Open'}):null;
+if(!stu)fb($('#vStage'),'Packaging viewer');
+const openIt=v=>{if(!stu)return;stu.S.tO=v;$('[data-act=open]').textContent=v?'Close':'Open'};
+function showModel(k){
+  $$('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===k));const m=MODELS[k],d=SITE.packaging.find(p=>p[0]===k)[1];
+  $('#mInfo').innerHTML=`<span class="n">${m.name.toUpperCase()}</span><p>${esc(d)}</p><div class="kv"><div><b>Opens</b><span class="mute">${m.type==='flap'?'Hinged tuck lid':m.type==='lift'?'Lift-off lid':m.type==='book'?'Front cover':'Cap lifts off'}</span></div><div><b>Material</b><span class="mute">To be confirmed</span></div><div><b>Finishing</b><span class="mute">To be confirmed</span></div></div><p style="font-size:13px">Artwork on the model is a sample.</p><a class="btn" href="#enquiry" data-enq="${esc(m.name)}">Enquire</a>`;
+  if(stu){stu.set(k);openIt(0);setTimeout(()=>stu.S.key===k&&openIt(1),500)}}
+$('#mPack').onclick=$('#mPrint').onclick=e=>{const k=e.target.dataset.m;if(k)showModel(k)};
+if($('#vBar'))$('#vBar').onclick=e=>{const b=e.target.closest('button');if(!b||!stu)return;const S=stu.S;
+  if(b.dataset.view)stu.view(b.dataset.view),$('[data-act=spin]').setAttribute('aria-pressed','false');
+  else if(b.dataset.act==='open')openIt(S.tO>.5?0:1);
+  else if(b.dataset.act==='in')S.tD=cl(S.tD-.6,2.6,8);else if(b.dataset.act==='out')S.tD=cl(S.tD+.6,2.6,8);
+  else if(b.dataset.act==='spin'){S.auto=!S.auto;b.setAttribute('aria-pressed',S.auto)}};
+showModel('carton');
+// the box opens when the viewer scrolls into view
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();if(stu){openIt(0);setTimeout(()=>openIt(1),400)}}},{threshold:.5}).observe($('#vStage'));
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

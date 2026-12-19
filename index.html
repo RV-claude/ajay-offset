@@ -371,8 +371,9 @@ $('#cForm').onsubmit=e=>{e.preventDefault();const n=$('#c-name').value.trim(),p=
 
 /* ---------- scroll choreography ---------- */
 const vid=$('#vid'),intro=$('#intro'),caps=$$('.cap'),vh=()=>innerHeight;
-let dur=0,cur=0,ip=0;
-vid.addEventListener('loadedmetadata',()=>dur=vid.duration);
+let cur=0,ip=0;
+// blob URL: seeking always works, even if the host has no HTTP Range support
+fetch('floor.mp4').then(r=>r.ok?r.blob():Promise.reject()).then(b=>{vid.src=URL.createObjectURL(b)}).catch(()=>{});
 const unlock=()=>{vid.play().then(()=>vid.pause()).catch(()=>{});removeEventListener('touchstart',unlock)};addEventListener('touchstart',unlock,{passive:true});
 function introProg(){const r=intro.getBoundingClientRect();return cl(-r.top/Math.max(1,r.height-vh()),0,1)}
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);countUp(x.target)}}),{threshold:.12});
@@ -383,7 +384,7 @@ function countUp(el){const b=el.querySelector?.('b[data-n]');if(!b||b.dataset.do
 const secs=$$('section[data-label],#intro'),links=$$('#nav a');
 function frame(){
   const p=introProg();ip=p;
-  if(dur&&!reduce){const target=p*(dur-.05);cur+=(target-cur)*.18;if(!vid.seeking&&Math.abs(vid.currentTime-cur)>1/60)vid.currentTime=cur}
+  const dur=vid.duration;if(dur&&!reduce){const target=p*(dur-.05);cur+=(target-cur)*.18;if(!vid.seeking&&Math.abs(vid.currentTime-cur)>1/60)vid.currentTime=cur}
   const ci=Math.min(caps.length-1,Math.floor(p*caps.length));caps.forEach((c,i)=>c.classList.toggle('on',i===ci));
   vid.style.transform=`scale(${1+p*.12})`;$('#ipb').style.width=p*100+'%';$('#ipl').textContent=pad(Math.round(p*100))+'%';
   // header: section label, active link, page progress
@@ -475,7 +476,7 @@ function stage(cv,o){
 }
 const fb=(el,t)=>{el.innerHTML=`<div class="fallback"><p>3D view isn't available on this device.<br>${t}</p></div>`};
 /* hero box opens as the home section scrolls into place */
-const hero=has3D?stage($('#heroCv'),{dist:5,scroll:()=>{const r=$('#home').getBoundingClientRect();return cl(1-r.top/(vh()*.7),0,1)}}):null;
+const hero=has3D?stage($('#heroCv'),{dist:6,scroll:()=>{const r=$('#home').getBoundingClientRect();return cl(1-r.top/(vh()*.7),0,1)}}):null;
 if(hero)hero.set('gift');else fb($('.stage'),'Gift box');
 /* packaging studio */
 const mBtn=k=>`<button data-m="${k}" aria-pressed="false">${MODELS[k].name}</button>`;

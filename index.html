@@ -223,21 +223,17 @@ footer{background:#000;padding:48px 0 28px;color:#aaa}footer .wrap{display:grid;
       <div class="step" data-n="06"><b>Packing &amp; dispatch</b><span class="mute">Packed and delivered on schedule.</span></div>
     </div>
     <div class="grid" style="margin-top:70px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">
-      <div class="plate rv"><span class="n">PRINTING FACILITY</span><p><span class="ph">Facility size, layout and capacity to be added</span></p></div>
-      <div class="plate rv" style="--d:.08s"><span class="n">FINISHING</span><p>Lamination, UV and binding offered in-house.</p><p><span class="ph">Equipment details to be added</span></p></div>
+      <div class="plate rv" style="--d:.08s"><span class="n">FINISHING</span><p>Lamination, UV and binding offered in-house.</p></div>
       <div class="plate rv" style="--d:.16s"><span class="n">PACKAGING PRODUCTION</span><p><span class="ph">Process details to be added</span></p></div>
       <div class="plate rv" style="--d:.24s"><span class="n">QUALITY CONTROL</span><p><span class="ph">Procedures to be added</span></p></div>
     </div>
-    <h3 style="margin-top:60px">Printing machinery</h3>
-    <table class="stack"><thead><tr><th>Machine</th><th>Type</th><th>Colours / format</th><th>Use</th></tr></thead><tbody id="machRows"></tbody></table>
-    <p class="mute" style="font-size:13px;margin-top:10px">Machinery specifications will be filled in once supplied by Ajay Offset.</p>
   </div>
 </section>
 
 <!-- ===== TEAM ===== -->
 <section class="s light" id="team" data-label="06 / OUR TEAM">
   <div class="wrap"><p class="tag mono rv">Our team</p><h2 class="rv">The people who<br>run the press</h2>
-    <div class="grid ppl" id="pplGrid" style="margin-top:34px"></div></div>
+    <div class="grid ppl" id="pplGrid" style="margin-top:34px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))"></div></div>
 </section>
 
 <!-- ===== WHY ===== -->
@@ -316,7 +312,10 @@ const SITE={
     ['Government & Institutional','Printing for government departments, schools and institutions.',['Forms and registers','Reports','Educational material']],
     ['Lamination, UV & Binding','Finishing that protects and lifts printed work.',['Lamination','UV coating','Binding']]],
   packaging:[['carton','Printed paperboard cartons that fold flat for storage and assemble quickly.'],['rigid','Sturdy two-piece boxes with a lift-off lid for higher-value products.'],['custom','Boxes made to your product size and printed with your artwork.'],['retail','Shelf-ready packaging designed to stand out in stores.'],['food','Printed cartons and boxes for food products.'],['pharma','Cartons for medicines and healthcare products.'],['fmcg','Packaging for fast-moving consumer goods in large runs.'],['gift','Gift boxes with a premium feel for festivals, corporate gifting and launches.'],['bottle','Labels printed to fit your containers and brand.'],['book','Books printed and bound to your page count, size and stock.'],['catalogue','Multi-page catalogues that present your products clearly.'],['diary','Branded diaries for corporate gifting and daily use.']],
-  leaders:[{name:'Madhvesh Patel',role:'Main Owner',extra:'Vice President, Ahmedabad Printing Press Association',c:'#e4007c'},{name:'Ved Patel',role:'Partner',c:'#009fe3'},{name:'Dev Patel',role:'Partner',c:'#2b3037'}],
+  leaders:[
+    {name:'Madhvesh Patel',role:'Main Owner',extra:'Vice President, Ahmedabad Printing Press Association',bio:"A visionary leader with decades of industry experience, Madhvesh Patel has been the driving force behind Ajay Offset's legacy of trust, quality and excellence. His leadership and deep understanding of the printing industry continue to shape the company's success and future.",c:'#e4007c'},
+    {name:'Dev Patel',role:'Partner',extra:'Young Visionary',bio:"A young visionary with a forward-thinking mindset, Dev Patel brings fresh perspectives and modern business thinking to Ajay Offset. Driven by ambition and a passion for growth, he contributes to taking the company's printing and packaging legacy to new heights.",c:'#009fe3'},
+    {name:'Ved Patel',role:'Partner',extra:'Emerging Visionary',bio:"An emerging young leader, Ved Patel represents the future generation of Ajay Offset. With fresh ideas, enthusiasm and a progressive outlook, he is part of the vision to build upon the company's strong heritage and drive its next chapter of growth.",c:'#2b3037'}],
   industries:['FMCG','Food & beverages','Pharmaceutical','Retail','Education','Corporate','Government','Manufacturing','Institutions'],
   why:[['1972','Established in 1972','A printing business with roots going back more than five decades.'],['50+','Years of experience','Long experience across print and packaging.'],['100M+','Products delivered','Over 100 million products delivered.'],['500+','Clients served','Trusted by more than 500 clients.'],['1','Complete solutions','Printing, packaging and finishing from one partner.'],['QC','Quality-focused production','Every job checked before it leaves.'],['ON','Timely delivery','Schedules agreed up front and kept.'],['∞','Long-term relationships','Many clients come back year after year.']]
 };
@@ -343,8 +342,7 @@ const small=matchMedia('(max-width:820px)').matches,reduce=matchMedia('(prefers-
 $('#statRow').innerHTML=SITE.stats.map(([n,s,l,raw])=>`<div class="stat"><b data-n="${n}" data-s="${s}" data-raw="${raw||''}">${raw?n:n+s}</b><span>${l}</span></div>`).join('');
 const pad=n=>String(n).padStart(2,'0');
 $('#svcGrid').innerHTML=SITE.services.map(([n,d,u],i)=>`<div class="plate rv" style="--d:${(i%3)*.08}s"><span class="n">${pad(i+1)} /</span><h3>${esc(n)}</h3><p>${esc(d)}</p><ul>${u.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p style="margin-top:14px"><a href="#enquiry" data-enq="${esc(n)}" style="color:var(--y);font:700 15px 'Barlow Condensed';letter-spacing:.08em;text-transform:uppercase">Enquire →</a></p></div>`).join('');
-$('#machRows').innerHTML=[1,2,3,4].map(i=>`<tr><td data-l="Machine"><span class="ph">Machine ${i}</span></td><td data-l="Type"><span class="ph">To be supplied</span></td><td data-l="Colours"><span class="ph">To be supplied</span></td><td data-l="Use"><span class="ph">To be supplied</span></td></tr>`).join('');
-$('#pplGrid').innerHTML=SITE.leaders.map((l,i)=>`<div class="plate rv" style="--d:${i*.1}s"><div class="ph0" style="background:${l.c}">${l.name.split(' ').map(w=>w[0]).join('')}<small>PHOTO COMING SOON</small></div><h3>${l.name}</h3><p style="color:var(--ink);font-weight:600;margin:0 0 4px">${l.role}</p>${l.extra?`<p style="color:#b58b00;font-weight:600">${l.extra}</p>`:''}<p><span class="ph" style="color:#777">Introduction to be added</span></p></div>`).join('');
+$('#pplGrid').innerHTML=SITE.leaders.map((l,i)=>`<div class="plate rv" style="--d:${i*.1}s"><div class="ph0" style="background:${l.c}">${l.name.split(' ').map(w=>w[0]).join('')}<small>PHOTO COMING SOON</small></div><h3>${l.name}</h3><p style="color:var(--ink);font-weight:600;margin:0 0 4px">${l.role}</p>${l.extra?`<p style="color:#b58b00;font-weight:600">${l.extra}</p>`:''}<p>${esc(l.bio)}</p></div>`).join('');
 $('#whyGrid').innerHTML=SITE.why.map(([b,t,d],i)=>`<div class="plate rv" style="--d:${(i%4)*.08}s"><b class="big2">${b}</b><h3>${t}</h3><p>${d}</p></div>`).join('');
 $('#indList').textContent=SITE.industries.join(' · ');
 const maps=a=>'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(a);

@@ -504,9 +504,10 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.89.0';
 const SUPABASE_URL = 'https://xxxajjeghszgadtlbugk.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_2WRnrYaqvZlGDG5dW-tTgA_fQGr4l-D';
 const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-const signInButton = document.getElementById('googleSignIn');
-const signOutButton = document.getElementById('googleSignOut');
-const userLabel = document.getElementById('authUser');
+const $id = id => document.getElementById(id);
+const signInButton = $id('googleSignIn');
+const signOutButton = $id('googleSignOut');
+const userLabel = $id('authUser');
 
 function renderAuth(user) {
   const signedIn = Boolean(user);
@@ -515,6 +516,14 @@ function renderAuth(user) {
   userLabel.hidden = !signedIn;
   userLabel.textContent = user?.user_metadata?.full_name || user?.email || '';
   if (signedIn) userLabel.title = user.email || '';
+}
+async function syncProfile(user) {
+  if (!user) return;
+  const { error } = await supabase.from('profiles').upsert({
+    id: user.id,
+    full_name: user.user_metadata?.full_name || user.user_metadata?.name || user.email || null
+  }, { onConflict: 'id' });
+  if (error) console.error('Profile sync failed:', error.message);
 }
 signInButton.addEventListener('click', async () => {
   signInButton.disabled = true;
@@ -535,9 +544,146 @@ signOutButton.addEventListener('click', async () => {
   if (error) alert('Sign out failed: ' + error.message);
   signOutButton.disabled = false;
 });
-supabase.auth.onAuthStateChange((_event, session) => renderAuth(session?.user ?? null));
+supabase.auth.onAuthStateChange((_event, session) => {
+  renderAuth(session?.user ?? null);
+  if (session?.user) setTimeout(() => syncProfile(session.user), 0);
+});
 const { data: { session } } = await supabase.auth.getSession();
 renderAuth(session?.user ?? null);
+if (session?.user) await syncProfile(session.user);
+
+/* Load the website's editable catalogue and location content from Supabase. */
+const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function loadSiteData() {
+  const [servicesResult, productsResult, locationsResult] = await Promise.all([
+    supabase.from('services').select('name,description,items').eq('is_active', true).order('sort_order'),
+    supabase.from('packaging_products').select('name,category,description').eq('is_active', true).order('sort_order'),
+    supabase.from('locations').select('name,address,phone').eq('is_active', true).order('name')
+  ]);
+  if (servicesResult.error) console.error('Services could not be loaded:', servicesResult.error.message);
+  if (productsResult.error) console.error('Packaging products could not be loaded:', productsResult.error.message);
+  if (locationsResult.error) console.error('Locations could not be loaded:', locationsResult.error.message);
+
+  const services = servicesResult.data || [];
+  if (services.length) {
+    $id('svcGrid').innerHTML = services.map((s, i) =>
+      '<div class="plate rv"><span class="n">' + String(i + 1).padStart(2,'0') + ' /</span><h3>' + escapeHtml(s.name) +
+      '</h3><p>' + escapeHtml(s.description) + '</p><ul>' + (s.items || []).map(x => '<li>' + escapeHtml(x) + '</li>').join('') +
+      '</ul><p style="margin-top:14px"><a href="#enquiry" data-enq="' + escapeHtml(s.name) +
+      '" style="color:var(--y);font:700 15px \'Barlow Condensed\';letter-spacing:.08em;text-transform:uppercase">Enquire →</a></p></div>'
+    ).join('');
+  }
+  const products = productsResult.data || [];
+  if (services.length || products.length) {
+    const category = $id('q-cat');
+    const names = [...services.map(s => s.name), ...products.map(p => p.name), 'Other'];
+    category.innerHTML = '<option value="">Choose a category</option>' + [...new Set(names)].map(n => '<option>' + escapeHtml(n) + '</option>').join('');
+  }
+  const locations = locationsResult.data || [];
+  if (locations.length) {
+    $id('contactLoc').innerHTML = locations.map((l, i) => {
+      const mapUrl = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(l.address);
+      return '<div class="loc"><h3>Location ' + (i + 1) + ' – ' + escapeHtml(l.name) + '</h3><div>' +
+        escapeHtml(l.address) + '</div>' + (l.phone ? '<div>' + escapeHtml(l.phone) + '</div>' : '') +
+        '<a class="btn o" href="' + mapUrl + '" target="_blank" rel="noopener">Directions</a></div>';
+    }).join('');
+  }
+}
+loadSiteData();
+
+/* Quote form: save the enquiry and its optional reference file before opening WhatsApp. */
+const quoteForm = $id('qForm');
+quoteForm.onsubmit = null;
+quoteForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  const form = quoteForm;
+  const value = name => String(form.elements[name]?.value || '').trim();
+  const errorBox = $id('qErr');
+  const phoneDigits = value('phone').replace(/\D/g, '');
+  const file = form.elements.file.files[0];
+  errorBox.textContent = '';
+  if (!value('name')) { errorBox.textContent = 'Please enter your name.'; return; }
+  if (phoneDigits.length < 10) { errorBox.textContent = 'Please enter a valid phone number.'; return; }
+  if (!value('category')) { errorBox.textContent = 'Please choose a product category.'; return; }
+  if (value('email') && !form.elements.email.checkValidity()) { errorBox.textContent = 'Please check the email address.'; return; }
+  const allowed = ['image/jpeg','image/png','image/webp','application/pdf','application/zip','application/x-zip-compressed'];
+  if (file && (!allowed.includes(file.type) || file.size > 15 * 1024 * 1024)) {
+    errorBox.textContent = 'Please upload a JPG, PNG, WEBP, PDF or ZIP file up to 15 MB.';
+    return;
+  }
+  const submit = form.querySelector('button[type="submit"]');
+  submit.disabled = true;
+  submit.textContent = 'Saving enquiry…';
+  try {
+    let filePath = null;
+    if (file) {
+      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_').slice(-100);
+      filePath = 'public-submissions/' + crypto.randomUUID() + '-' + safeName;
+      const { error: uploadError } = await supabase.storage.from('enquiry-files').upload(filePath, file, { upsert: false, contentType: file.type });
+      if (uploadError) throw uploadError;
+    }
+    const payload = {
+      name: value('name'), company: value('company') || null, phone: value('phone'),
+      email: value('email') || null, category: value('category'), quantity: value('quantity') || null,
+      size: value('size') || null, material: value('material') || null, finishing: value('finishing') || null,
+      file_path: filePath, specifications: value('specs') || null, description: value('description') || null
+    };
+    const { error } = await supabase.from('enquiries').insert(payload);
+    if (error) throw error;
+    const labels = [['name','Name'],['company','Company'],['phone','Phone'],['email','Email'],['category','Product category'],['quantity','Quantity'],['size','Size'],['material','Material'],['finishing','Finishing'],['specs','Specifications'],['description','Project description']];
+    const message = '*New quotation enquiry – Ajay Offset website*\n' + labels.filter(([key]) => value(key)).map(([key,label]) => label + ': ' + value(key)).join('\n') +
+      (file ? '\nReference design uploaded to enquiry record: ' + file.name : '');
+    $id('qWa').href = 'https://wa.me/919913979966?text=' + encodeURIComponent(message);
+    $id('qFileNote').textContent = file ? 'Your reference file was saved with the enquiry.' : '';
+    $id('qDone').querySelector('h3').textContent = 'Enquiry saved successfully';
+    $id('qDone').querySelector('p').firstChild.textContent = 'Your enquiry has been saved in Ajay Offset’s database. You can also send a WhatsApp copy to our team. ';
+    form.hidden = true;
+    $id('qDone').hidden = false;
+    $id('qDone').focus();
+  } catch (error) {
+    console.error('Enquiry save failed:', error);
+    errorBox.textContent = 'We could not save your enquiry. Please try again or contact us on WhatsApp. ' + (error.message || '');
+  } finally {
+    submit.disabled = false;
+    submit.textContent = 'Prepare my enquiry';
+  }
+});
+
+/* Contact messages are stored independently from quotation requests. */
+const contactForm = $id('cForm');
+contactForm.onsubmit = null;
+contactForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  const name = $id('c-name').value.trim();
+  const phone = $id('c-phone').value.trim();
+  const type = $id('c-type').value;
+  const message = $id('c-msg').value.trim();
+  const errorBox = $id('cErr');
+  errorBox.textContent = '';
+  if (!name || phone.replace(/\D/g,'').length < 10 || !message) {
+    errorBox.textContent = 'Please enter your name, a valid phone number and a message.';
+    return;
+  }
+  const submit = contactForm.querySelector('button[type="submit"]');
+  submit.disabled = true;
+  submit.textContent = 'Saving message…';
+  try {
+    const { error } = await supabase.from('contact_messages').insert({ name, phone, enquiry_type: type, message });
+    if (error) throw error;
+    $id('cSend').href = 'https://wa.me/919913979966?text=' + encodeURIComponent('*Website message – ' + type + '*\nName: ' + name + '\nPhone: ' + phone + '\n' + message);
+    $id('cSend').hidden = false;
+    errorBox.style.color = '#75e0a0';
+    errorBox.textContent = 'Message saved successfully. You can also send a WhatsApp copy.';
+    $id('cSend').focus();
+  } catch (error) {
+    console.error('Contact message save failed:', error);
+    errorBox.style.color = '#ff7a7a';
+    errorBox.textContent = 'We could not save your message. Please try again or contact us on WhatsApp. ' + (error.message || '');
+  } finally {
+    submit.disabled = false;
+    submit.textContent = 'Prepare message';
+  }
+});
 </script>
 </body>
 </html>

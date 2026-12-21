@@ -297,7 +297,7 @@ footer{background:#000;padding:48px 0 28px;color:#aaa}footer .wrap{display:grid;
 const SITE={
   whatsapp:'919913979966',
   stats:[[1972,'','Established',1],[50,'+','Years of experience'],[100,'M+','Products delivered'],[500,'+','Clients served'],[50,'+','Careers created']],
-  locations:[{name:'Ahmedabad',addr:'C-12, C-13, C-15, Bansidhar Estate, Ahmedabad, Gujarat, India'},{name:'Changodar',addr:'Block 172, Chancharvadi, Vasna, Changodar, Gujarat, India'}],
+  locations:[{name:'Ahmedabad',addr:'C-12, C-13, C-15, Bansidhar Estate, Ahmedabad, Gujarat, India'},{name:'Changodar',addr:'Block 172, Chancharvadi, Vasna, Changodar, Gujarat, India',land:'Near Baxter Pharma, beside Esdee Paints',dest:'Esdee Paints, Chancharvadi, Changodar, Gujarat, India'}],
   services:[
     ['Books & Magazines','Books and magazines printed and bound to your page count, size and stock.',['Books and textbooks','Magazines','Annual reports','Souvenirs']],
     ['Brochures & Catalogues','Folded brochures and multi-page catalogues that present your products clearly.',['Product catalogues','Company profiles','Price lists']],
@@ -344,7 +344,7 @@ $('#pplGrid').innerHTML=SITE.leaders.map((l,i)=>`<div class="plate rv" style="--
 $('#whyGrid').innerHTML=SITE.why.map(([b,t,d],i)=>`<div class="plate rv" style="--d:${(i%4)*.08}s"><b class="big2">${b}</b><h3>${t}</h3><p>${d}</p></div>`).join('');
 $('#indList').textContent=SITE.industries.join(' · ');
 const maps=a=>'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(a);
-$('#contactLoc').innerHTML=SITE.locations.map((l,i)=>`<div class="loc"><h3>Location ${i+1} – ${l.name}</h3><div>${esc(l.addr)}</div><a class="btn o" href="${maps(l.addr)}">Directions</a></div>`).join('');
+$('#contactLoc').innerHTML=SITE.locations.map((l,i)=>`<div class="loc"><h3>Location ${i+1} – ${l.name}</h3><div>${esc(l.addr)}</div>${l.land?`<div class="mute" style="margin-top:4px">${esc(l.land)}</div>`:''}<a class="btn o" href="${maps(l.dest||l.addr)}">Directions</a></div>`).join('');
 $('#q-cat').innerHTML='<option value="">Choose a category</option>'+[...SITE.services.map(s=>s[0]),...Object.values(MODELS).map(m=>m.name),'Other'].map(n=>`<option>${esc(n)}</option>`).join('');
 $('#yr').textContent=new Date().getFullYear();
 ['#heroWa','#cWa','#fabWa'].forEach(s=>{$(s).href=wa('Hello Ajay Offset, I would like to enquire about printing / packaging.')});
